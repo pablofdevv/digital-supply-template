@@ -1,0 +1,20 @@
+---
+import { site, type Locale } from '@/config/site';
+import { getDictionary, localePath } from '@/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="site-footer__links">
+      <a href={localePath(locale, 'catalog')}>{t.nav.catalog}</a>
+      <a href={localePath(locale, 'faq')}>{t.nav.faq}</a>
+      <a href={localePath(locale, 'news')}>{t.nav.news}</a>
+      <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+    </div>
+    <p>© {new Date().getFullYear()} {site.brand}. {t.footer.rights}</p>
+  </div>
+</footer>

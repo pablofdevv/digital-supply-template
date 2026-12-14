@@ -1,0 +1,20 @@
+---
+import { DEFAULT_LOCALE } from '@/config/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const target = `${base}/${DEFAULT_LOCALE}/`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirecting…</title>
+    <script is:inline define:vars={{ base }}>
+      const lang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+      location.replace(`${base}/${lang}/`);
+    </script>
+  </head>
+  <body><a href={target}>Continue</a></body>
+</html>

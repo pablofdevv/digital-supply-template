@@ -1,0 +1,32 @@
+{
+  "name": "digital-supply-template",
+  "version": "2.0.0",
+  "description": "Storefront template for digital goods and subscriptions, built with Astro, TypeScript, SCSS and Svelte.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "leaks": "gitleaks detect --no-banner --redact",
+    "leaks:staged": "gitleaks protect --staged --no-banner --redact",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/svelte": "^7.0.0",
+    "@fontsource-variable/hanken-grotesk": "^5.1.0",
+    "astro": "^5.0.0",
+    "firebase": "^11.0.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "sass": "^1.80.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

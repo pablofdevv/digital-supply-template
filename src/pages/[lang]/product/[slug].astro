@@ -1,0 +1,47 @@
+---
+import Base from '@/layouts/Base.astro';
+import AddToCart from '@/components/svelte/AddToCart.svelte';
+import { LOCALES, site, type Locale } from '@/config/site';
+import { getDictionary, localePath } from '@/i18n';
+import { formatMoney } from '@/lib/money';
+import { products, cheapest, type Product } from '@/data/products';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => products.map((product) => ({ params: { lang, slug: product.slug }, props: { product } })));
+}
+
+const locale = Astro.params.lang as Locale;
+const { product } = Astro.props as { product: Product };
+const t = getDictionary(locale);
+const options = product.variants.map((v) => ({ id: v.id, name: v.name[locale], priceCents: v.priceCents, priceLabel: formatMoney(v.priceCents, locale) }));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name[locale],
+  description: product.description[locale],
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: site.currency,
+    price: (cheapest(product) / 100).toFixed(2),
+    availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+  },
+};
+---
+
+<Base locale={locale} title={product.name[locale]} description={product.description[locale]} path={`product/${product.slug}/`}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="product">
+    <div class="cover cover--lg" aria-hidden="true">{product.mark}</div>
+    <div class="product__info">
+      <a class="muted" href={localePath(locale, 'catalog')}>← {t.product.back}</a>
+      <span class="card__kicker">{t.categories[product.category]}</span>
+      <h1>{product.name[locale]}</h1>
+      <p class="muted">{product.description[locale]}</p>
+      <div>
+        <h2 class="card__kicker">{t.product.includes}</h2>
+        <ul class="product__includes">{product.includes.map((i) => <li>{i[locale]}</li>)}</ul>
+      </div>
+      <AddToCart client:load slug={product.slug} productName={product.name[locale]} options={options} inStock={product.stock > 0} addLabel={t.product.add} soldOutLabel={t.product.soldOut} variantLabel={t.product.variant} />
+    </div>
+  </article>
+</Base>

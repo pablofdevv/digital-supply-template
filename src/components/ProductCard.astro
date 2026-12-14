@@ -1,0 +1,22 @@
+---
+import type { Locale } from '@/config/site';
+import { getDictionary, localePath } from '@/i18n';
+import { formatMoney } from '@/lib/money';
+import { cheapest, type Product } from '@/data/products';
+
+interface Props { product: Product; locale: Locale }
+const { product, locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<a class="card" href={localePath(locale, `product/${product.slug}`)}>
+  <div class="cover" aria-hidden="true">{product.mark}</div>
+  <div class="card__body">
+    <span class="card__kicker">{t.categories[product.category]}</span>
+    <h3 class="card__title">{product.name[locale]}</h3>
+    <span class="card__price">{t.catalog.from} {formatMoney(cheapest(product), locale)}</span>
+    <span class:list={['card__stock', product.stock > 0 ? 'card__stock--in' : 'card__stock--out']}>
+      {product.stock > 0 ? t.product.inStock : t.product.soldOut}
+    </span>
+  </div>
+</a>

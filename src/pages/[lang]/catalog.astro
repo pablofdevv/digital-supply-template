@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import Catalog from '@/components/svelte/Catalog.svelte';
+import { LOCALES, categories, type Locale } from '@/config/site';
+import { getDictionary, localePath } from '@/i18n';
+import { formatMoney } from '@/lib/money';
+import { products, cheapest } from '@/data/products';
+
+export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang as Locale;
+const t = getDictionary(locale);
+const items = products.map((p) => ({
+  slug: p.slug,
+  name: p.name[locale],
+  category: p.category,
+  categoryLabel: t.categories[p.category],
+  mark: p.mark,
+  priceLabel: formatMoney(cheapest(p), locale),
+  inStock: p.stock > 0,
+  stockLabel: p.stock > 0 ? t.product.inStock : t.product.soldOut,
+  href: localePath(locale, `product/${p.slug}`),
+}));
+const cats = [{ id: 'all', label: t.categories.all }, ...categories.map((id) => ({ id, label: t.categories[id] }))];
+---
+
+<Base locale={locale} title={t.catalog.title} path="catalog/">
+  <section class="section">
+    <h1 class="section__title">{t.catalog.title}</h1>
+    <Catalog client:load items={items} categories={cats} searchLabel={t.catalog.search} emptyLabel={t.catalog.empty} fromLabel={t.catalog.from} />
+  </section>
+</Base>

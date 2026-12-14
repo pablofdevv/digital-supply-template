@@ -1,0 +1,38 @@
+// Design tokens. Change these to restyle the whole template.
+$bg: #0a0a0b;
+$surface: #131316;
+$surface-2: #1b1b20;
+$border: #26262b;
+$text: #f5f5f7;
+$muted: #a1a1aa;
+$accent: #f5f5f7; // buttons are white pills on the dark background
+$accent-ink: #0a0a0b;
+$danger: #ff453a;
+$ok: #30d158;
+
+$radius: 12px;
+$radius-pill: 999px;
+$shell: 1120px;
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+@mixin shell {
+  width: min(100% - 2.5rem, $shell);
+  margin-inline: auto;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $text;
+    outline-offset: 3px;
+  }
+}
+
+@mixin respect-motion {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

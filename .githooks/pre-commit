@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks commits that contain secrets. Needs gitleaks: https://github.com/gitleaks/gitleaks
+# Enabled automatically by `npm install` (it sets core.hooksPath to .githooks).
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed: skipping the secret scan (install it with 'brew install gitleaks')." >&2
+  exit 0
+fi
+exec gitleaks protect --staged --redact --no-banner --config .gitleaks.toml

@@ -1,0 +1,26 @@
+---
+import Base from '@/layouts/Base.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import { LOCALES, type Locale } from '@/config/site';
+import { getDictionary, localePath } from '@/i18n';
+import { products } from '@/data/products';
+
+export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang as Locale;
+const t = getDictionary(locale);
+---
+
+<Base locale={locale} title={t.home.title}>
+  <section class="hero">
+    <h1>{t.home.title}</h1>
+    <p>{t.home.lead}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={localePath(locale, 'catalog')}>{t.home.cta}</a>
+      <a class="btn" href={localePath(locale, 'news')}>{t.home.secondary}</a>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section__title">{t.home.featured}</h2>
+    <div class="grid">{products.slice(0, 3).map((p) => <ProductCard product={p} locale={locale} />)}</div>
+  </section>
+</Base>

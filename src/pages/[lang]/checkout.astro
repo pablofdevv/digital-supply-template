@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+import Checkout from '@/components/svelte/Checkout.svelte';
+import { LOCALES, type Locale } from '@/config/site';
+import { getDictionary } from '@/i18n';
+
+export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
+const locale = Astro.params.lang as Locale;
+const t = getDictionary(locale);
+---
+
+<Base locale={locale} title={t.checkout.title} path="checkout/">
+  <section class="panel">
+    <h1>{t.checkout.title}</h1>
+    <Checkout client:load locale={locale} demoNotice={t.checkout.demo} emailLabel={t.checkout.email} payLabel={t.checkout.pay} doneLabel={t.checkout.done} emptyLabel={t.checkout.empty} totalLabel={t.cart.total} />
+  </section>
+</Base>
